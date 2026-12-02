@@ -14,7 +14,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 IMG, VID = ROOT / "static/img", ROOT / "static/video"
-PAPER = Path("/home/cislab301b/Aditya/Writing/paper/figures")
+PAPER = Path("/home/cislab301b/Aditya/Writing/paper-divc-ppo/figures")
 CAP = Path("/home/cislab301b/Aditya/DualHeadPPO/play_outputs/paper_capture")
 POLICY_HZ = 30
 GAP = 8  # white gutter between DivC-PPO and PPO halves
