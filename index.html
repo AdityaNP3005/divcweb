@@ -77,7 +77,7 @@
   <div class="container is-max-widescreen">
     <h2 class="title is-3 has-text-centered">Method</h2>
     <img class="figure" src="static/img/fig2.webp" width="2000" height="739" alt="Overview of DivC-PPO: per-axis reward streams, one critic value as the shared baseline, per-axis clipped surrogates summed into the policy loss, and the Cartesian action converted to joint targets by damped-least-squares inverse kinematics." loading="lazy">
-    <p class="caption">Rewards from the simulator state form one stream per Cartesian axis, with task-wide terms copied to all three. One critic value is the baseline for every stream, and the per-axis clipped surrogates are summed into the policy loss. The actor output is clipped to [&minus;1,&nbsp;1], scaled by 1.5&nbsp;cm, and converted to joint targets by damped-least-squares inverse kinematics.</p>
+    <p class="caption">Rewards from the simulator state form one stream per Cartesian axis, with task-wide terms copied to all three. One critic value is the baseline for every stream, and the per-axis clipped surrogates are summed into the policy loss. The actor output is clipped to [&minus;1,&nbsp;1], scaled by 15&nbsp;mm, and converted to joint targets by damped-least-squares inverse kinematics.</p>
   </div>
 </section>
 
