@@ -6,6 +6,7 @@
 <title>DivC-PPO</title>
 <meta name="description" content="DivC-PPO gives each Cartesian axis its own reward stream, advantage, and clipped probability ratio in PPO.">
 <meta property="og:title" content="DivC-PPO: Cartesian-Aligned Credit Assignment for Precision Vision-Guided End-Effector Positioning">
+<meta property="og:description" content="DivC-PPO gives each Cartesian axis its own reward stream, advantage, and clipped probability ratio in PPO, reaching 0.339 mm 3-D error and 99.98% stable success.">
 <meta property="og:image" content="static/img/fig2.webp">
 <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.4/css/bulma.min.css">
@@ -66,7 +67,7 @@
       <div class="column">
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
-          <p>Vision-guided positioning requires converting visual errors into precise Cartesian corrections. Standard PPO assigns one advantage and one probability ratio to the whole action, so an error on one axis can penalize correct motion on the other axes. Based on this limitation, this study proposes DivC-PPO, a Cartesian-aligned credit assignment method that solves this problem by giving each axis its own reward stream, advantage, and clipped probability ratio. On a simulated UR10e positioning task with wrist-camera detections, DivC-PPO reaches a 3-D error of 0.339&nbsp;mm and 99.98% stable success over five seeds. PPO under the same setup reaches 1.315&nbsp;mm and 51.13%. Mechanism controls show that the gain requires the correct axis mapping and that per-axis ratios further reduce the error. The advantage holds under small detection noise and wider target placement but disappears under larger noise and action-scale mismatch. Assigning credit along the task frame can therefore bring PPO to sub-millimeter positioning under training conditions.</p>
+          <p>Vision-guided positioning requires converting visual errors into precise Cartesian corrections. Standard PPO assigns one advantage and one probability ratio to the whole action, so an error on one axis can penalize correct motion on the other axes. Based on this limitation, this study proposes DivC-PPO, a Cartesian-aligned credit assignment method that solves this problem by giving each axis its own reward stream, advantage, and clipped probability ratio. On a simulated UR10e task with wrist-camera detections and a fixed object height, DivC-PPO reaches 0.339&nbsp;mm 3-D error and 99.98% stable success over five seeds, compared with 1.315&nbsp;mm and 51.13% for PPO. Mechanism controls show that the gain requires the correct axis mapping, per-axis ratios help only together with per-axis advantages, and one scalar critic matches a three-head critic. The advantage holds under small detection noise and wider target placement but disappears under larger noise and action-scale mismatch. Assigning credit along the task frame can therefore bring PPO to sub-millimeter positioning under training conditions.</p>
         </div>
       </div>
     </div>
@@ -77,17 +78,17 @@
   <div class="container is-max-widescreen">
     <h2 class="title is-3 has-text-centered">Method</h2>
     <img class="figure" src="static/img/fig2.webp" width="2000" height="739" alt="Overview of DivC-PPO: per-axis reward streams, one critic value as the shared baseline, per-axis clipped surrogates summed into the policy loss, and the Cartesian action converted to joint targets by damped-least-squares inverse kinematics." loading="lazy">
-    <p class="caption">Rewards from the simulator state form one stream per Cartesian axis, with task-wide terms copied to all three. One critic value is the baseline for every stream, and the per-axis clipped surrogates are summed into the policy loss. The actor output is clipped to [&minus;1,&nbsp;1], scaled by 15&nbsp;mm, and converted to joint targets by damped-least-squares inverse kinematics.</p>
+    <p class="caption">Rewards from the simulator state form one stream per Cartesian axis, with task-wide terms copied to all three. One critic value is the baseline for every stream, and the per-axis clipped surrogates are summed into the policy loss. The actor and critic share the 12-D observation. The actor output <i>a<sub>t</sub></i> is clipped to [&minus;1,&nbsp;1], scaled by 15&nbsp;mm, and converted to joint targets by damped-least-squares inverse kinematics.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container is-max-widescreen">
     <h2 class="title is-3 has-text-centered">Results</h2>
-    <p class="has-text-centered lead">Nominal evaluation with deterministic inference, 1,024 episodes per seed, mean &plusmn; variation over five seeds.</p>
+    <p class="has-text-centered lead">Nominal evaluation with deterministic inference and a fixed object height, 1,024 episodes per seed, mean &plusmn; variation over five seeds.</p>
 
     <div class="result-row">
-      <div>
+      <div class="table-wrap">
         <table class="table is-fullwidth result-table">
           <thead><tr><th>Metric</th><th>PPO</th><th>DivC-PPO</th></tr></thead>
           <tbody>
@@ -97,10 +98,10 @@
             <tr><td>Time to stable success (s)</td><td>2.17 &plusmn; 0.20</td><td class="ours">1.57 &plusmn; 0.03</td></tr>
           </tbody>
         </table>
-        <p class="caption left">Stable success: the end-effector stays inside the 1&nbsp;mm target box for 20 consecutive control steps (&asymp;0.67&nbsp;s). Near-target failure: the episode enters the 2&nbsp;mm per-axis box but never reaches stable success.</p>
+        <p class="caption left">Stable success: the tool point stays inside the 1&nbsp;mm target box for 20 consecutive control steps (&asymp;0.67&nbsp;s). Near-target failure: the episode enters the 2&nbsp;mm per-axis box but never reaches stable success.</p>
       </div>
       <div>
-        <img class="figure" src="static/img/fig3.webp" alt="Cumulative distribution of the 3-D error and final X–Y error of each episode for PPO and DivC-PPO." loading="lazy">
+        <img class="figure" src="static/img/fig3.webp" width="2000" height="1131" alt="Cumulative distribution of the 3-D error and final X–Y error of each episode for PPO and DivC-PPO." loading="lazy">
         <p class="caption">(a) Cumulative distribution of the 3-D error, dashed line at 1&nbsp;mm. (b) Final X&ndash;Y error of each episode, with the 1&nbsp;mm box dashed and means as crosses.</p>
       </div>
     </div>
@@ -130,8 +131,36 @@
       </div>
     </div>
 
+    <h3 class="title is-4 has-text-centered">Mechanism controls</h3>
+    <p class="has-text-centered lead">Four mechanism controls evaluated under the nominal condition (five seeds, 1,024 episodes each). The gain requires the correct axis mapping, per-axis ratios help only together with per-axis advantages, and one scalar critic matches a three-head critic.</p>
+    <div class="result-row controls-row">
+      <div class="table-wrap">
+        <table class="table is-fullwidth result-table controls-table">
+          <thead><tr><th>Variant</th><th>Advantage</th><th>Ratio</th><th>3-D error<br>(mm)</th><th>Stable<br>success (%)</th></tr></thead>
+          <tbody>
+            <tr><td>PPO</td><td>scalar</td><td>joint</td><td>1.315 &plusmn; 0.230</td><td>51.13 &plusmn; 8.76</td></tr>
+            <tr><td>Per-axis-ratio control</td><td>scalar</td><td>per-axis</td><td>1.297 &plusmn; 0.247</td><td>50.10 &plusmn; 14.30</td></tr>
+            <tr><td>Shared-ratio control</td><td>per-axis</td><td>joint</td><td>0.668 &plusmn; 0.109</td><td>91.86 &plusmn; 8.15</td></tr>
+            <tr><td>DivC-PPO</td><td>per-axis</td><td>per-axis</td><td>0.339 &plusmn; 0.056</td><td class="ours">99.98 &plusmn; 0.04</td></tr>
+            <tr><td>Scrambled mapping</td><td>scrambled</td><td>per-axis</td><td>174.5 &plusmn; 157.8</td><td>0.00 &plusmn; 0.00</td></tr>
+            <tr><td>Three-head critic</td><td>per-axis</td><td>per-axis</td><td class="ours">0.317 &plusmn; 0.051</td><td>99.88 &plusmn; 0.26</td></tr>
+          </tbody>
+        </table>
+        <p class="caption left">Scrambled mapping assigns each axis the reward of another axis. Three-head critic adds one value head per reward stream (+130 critic parameters) and ends with six failed episodes compared with one for DivC-PPO.</p>
+      </div>
+      <div>
+        <img class="figure" src="static/img/fig5_controls.webp" width="2000" height="940" alt="2x2 interaction of advantage type and probability-ratio type on final 3-D error and stable success." loading="lazy">
+        <p class="caption">Per-axis ratios help only together with per-axis advantages. (a) Final 3-D error and (b) stable success against the advantage type (five seeds; means are large points and seeds light points).</p>
+      </div>
+    </div>
+
     <h3 class="title is-4 has-text-centered">Deployment perturbations</h3>
-    <p class="has-text-centered lead">The policies are evaluated without retraining. Each tab replays one placement for both policies, chosen so that each final error lies near that policy's seed-42 median under the condition. Clips play at 2&times; speed and end at stable success or at the 7&nbsp;s time limit.</p>
+    <p class="has-text-centered lead">The policies are evaluated without retraining across detection noise, wider placement radii, and larger action scales (100 episodes per condition and seed). DivC-PPO stays ahead under small noise and wider placement radii but degrades faster under large noise and action-scale mismatch.</p>
+    <div class="figure-compact">
+      <img class="figure" src="static/img/fig7_robustness.webp" width="2000" height="841" alt="Stable success of PPO and DivC-PPO across bounding-box noise, placement radius, and action scale." loading="lazy">
+      <p class="caption">(a) Bounding-box noise, (b) placement radius, and (c) action scale. Markers show the mean over five seeds and bars the range over seeds.</p>
+    </div>
+    <p class="has-text-centered lead exp-intro">Each tab below replays one placement for both policies, chosen so that each final error lies near that policy's seed-42 median under the condition. Clips play at 2&times; speed and end at stable success or at the 7&nbsp;s time limit.</p>
     <div class="tabs is-toggle is-centered exp-tabs">
       <ul>
         <li class="is-active"><a data-exp="ood14">Object 14&nbsp;cm away</a></li>

@@ -21,7 +21,12 @@ GAP = 8  # white gutter between DivC-PPO and PPO halves
 SQUARE_MACRO = ((0, 1080), (420, 1500))
 SQUARE = {"closeup_side": ((0, 1080), (360, 1440))}  # square crop of 16:9 views around the gripper
 
-FIGS = {"fig2": "Fig2", "fig3": "fig3_eval_error"}
+FIGS = {
+    "fig2": "Fig2",
+    "fig3": "fig3_eval_error",
+    "fig5_controls": "fig6_controls",
+    "fig7_robustness": "fig5_robustness",
+}
 
 
 def run(*cmd):
