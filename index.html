@@ -67,7 +67,7 @@
       <div class="column">
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
-          <p>Vision-guided positioning requires converting visual errors into precise Cartesian corrections. Standard PPO assigns one advantage and one probability ratio to the whole action, so an error on one axis can penalize correct motion on the other axes. Based on this limitation, this study proposes DivC-PPO, a Cartesian-aligned credit assignment method that solves this problem by giving each axis its own reward stream, advantage, and clipped probability ratio. On a simulated UR10e task with wrist-camera detections and a fixed object height, DivC-PPO reaches 0.339&nbsp;mm 3-D error and 99.98% stable success over five seeds, compared with 1.315&nbsp;mm and 51.13% for PPO. Mechanism controls show that the gain requires the correct axis mapping, per-axis ratios help only together with per-axis advantages, and one scalar critic matches a three-head critic. The advantage holds under small detection noise and wider target placement but disappears under larger noise and action-scale mismatch. Assigning credit along the task frame can therefore bring PPO to sub-millimeter positioning under training conditions.</p>
+          <p>Vision-guided positioning requires converting visual errors into precise Cartesian corrections. Standard PPO assigns one advantage and one probability ratio to the whole action, so an error on one axis can penalize correct motion on the other axes. Based on this limitation, this study proposes DivC-PPO, a Cartesian-aligned credit assignment method that solves this problem by giving each axis its own reward stream, advantage, and clipped probability ratio. On a simulated UR10e task with wrist-camera detections and a fixed object height, DivC-PPO reaches 0.339&nbsp;mm 3-D error and 99.98% stable success over five seeds, compared with 1.315&nbsp;mm and 51.13% for PPO. Mechanism controls show that the gain requires the correct axis mapping, per-axis ratios help only together with per-axis advantages, and one scalar critic matches a three-head critic. This gain holds under small detection noise and wider target placement but disappears under larger noise and action-scale mismatch. Assigning credit along the task frame can therefore bring PPO to sub-millimeter positioning under training conditions.</p>
         </div>
       </div>
     </div>
@@ -77,8 +77,8 @@
 <section class="section">
   <div class="container is-max-widescreen">
     <h2 class="title is-3 has-text-centered">Method</h2>
-    <img class="figure" src="static/img/fig2.webp" width="2000" height="739" alt="Overview of DivC-PPO: per-axis reward streams, one critic value as the shared baseline, per-axis clipped surrogates summed into the policy loss, and the Cartesian action converted to joint targets by damped-least-squares inverse kinematics." loading="lazy">
-    <p class="caption">Rewards from the simulator state form one stream per Cartesian axis, with task-wide terms copied to all three. One critic value is the baseline for every stream, and the per-axis clipped surrogates are summed into the policy loss. The actor and critic share the 12-D observation. The actor output <i>a<sub>t</sub></i> is clipped to [&minus;1,&nbsp;1], scaled by 15&nbsp;mm, and converted to joint targets by damped-least-squares inverse kinematics.</p>
+    <img class="figure" src="static/img/fig2.webp" width="2000" height="739" alt="Overview of DivC-PPO: per-axis reward streams, one critic value as the shared baseline, per-axis clipped surrogates summed into the policy loss, and the Cartesian action converted to joint commands using inverse kinematics." loading="lazy">
+    <p class="caption">Rewards from the simulator state are split into one stream per Cartesian axis, with shared reward terms copied to all three axes. One critic value is the baseline for every stream, and the per-axis clipped surrogates are summed into the policy loss. The actor and critic share the 12-D observation. The actor output <i>a<sub>t</sub></i> is clipped to [&minus;1,&nbsp;1], scaled by 15&nbsp;mm, and converted to joint commands using inverse kinematics.</p>
   </div>
 </section>
 
@@ -98,7 +98,7 @@
             <tr><td>Time to stable success (s)</td><td>2.17 &plusmn; 0.20</td><td class="ours">1.57 &plusmn; 0.03</td></tr>
           </tbody>
         </table>
-        <p class="caption left">Stable success: the tool point stays inside the 1&nbsp;mm target box for 20 consecutive control steps (&asymp;0.67&nbsp;s). Near-target failure: the episode enters the 2&nbsp;mm per-axis box but never reaches stable success.</p>
+        <p class="caption left">Stable success: the tool point stays inside the 1&nbsp;mm per-axis target box for 20 consecutive control steps (&asymp;0.67&nbsp;s). Near-target failure: the episode enters the 2&nbsp;mm per-axis box but never reaches stable success.</p>
       </div>
       <div>
         <img class="figure" src="static/img/fig3.webp" width="2000" height="1131" alt="Cumulative distribution of the 3-D error and final X–Y error of each episode for PPO and DivC-PPO." loading="lazy">
@@ -139,8 +139,8 @@
           <thead><tr><th>Variant</th><th>Advantage</th><th>Ratio</th><th>3-D error<br>(mm)</th><th>Stable<br>success (%)</th></tr></thead>
           <tbody>
             <tr><td>PPO</td><td>scalar</td><td>joint</td><td>1.315 &plusmn; 0.230</td><td>51.13 &plusmn; 8.76</td></tr>
-            <tr><td>Per-axis-ratio control</td><td>scalar</td><td>per-axis</td><td>1.297 &plusmn; 0.247</td><td>50.10 &plusmn; 14.30</td></tr>
             <tr><td>Shared-ratio control</td><td>per-axis</td><td>joint</td><td>0.668 &plusmn; 0.109</td><td>91.86 &plusmn; 8.15</td></tr>
+            <tr><td>Per-axis-ratio control</td><td>scalar</td><td>per-axis</td><td>1.297 &plusmn; 0.247</td><td>50.10 &plusmn; 14.30</td></tr>
             <tr><td>DivC-PPO</td><td>per-axis</td><td>per-axis</td><td>0.339 &plusmn; 0.056</td><td class="ours">99.98 &plusmn; 0.04</td></tr>
             <tr><td>Scrambled mapping</td><td>scrambled</td><td>per-axis</td><td>174.5 &plusmn; 157.8</td><td>0.00 &plusmn; 0.00</td></tr>
             <tr><td>Three-head critic</td><td>per-axis</td><td>per-axis</td><td class="ours">0.317 &plusmn; 0.051</td><td>99.88 &plusmn; 0.26</td></tr>
@@ -155,7 +155,7 @@
     </div>
 
     <h3 class="title is-4 has-text-centered">Deployment perturbations</h3>
-    <p class="has-text-centered lead">The policies are evaluated without retraining across detection noise, wider placement radii, and larger action scales (100 episodes per condition and seed). DivC-PPO stays ahead under small noise and wider placement radii but degrades faster under large noise and action-scale mismatch.</p>
+    <p class="has-text-centered lead">The policies are evaluated without retraining across detection noise, a wider placement radius, and larger action scales (100 episodes per condition and seed). DivC-PPO stays ahead under small noise and a wider placement radius but degrades faster under large noise and action-scale mismatch.</p>
     <div class="figure-compact">
       <img class="figure" src="static/img/fig7_robustness.webp" width="2000" height="841" alt="Stable success of PPO and DivC-PPO across bounding-box noise, placement radius, and action scale." loading="lazy">
       <p class="caption">(a) Bounding-box noise, (b) placement radius, and (c) action scale. Markers show the mean over five seeds and bars the range over seeds.</p>
