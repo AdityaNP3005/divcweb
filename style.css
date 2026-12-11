@@ -46,7 +46,7 @@ body { font-family: "Noto Sans", sans-serif; color: #363636; }
 .lead { margin: 0 0 1.5rem; color: #4a4a4a; }
 h3.title.is-4 { margin-top: 5rem; }
 
-.result-row { margin: 1.5rem 0 0; display: grid; grid-template-columns: 5fr 7fr; gap: 3.5rem; align-items: center; }
+.result-row { margin: 1.5rem 0 0; display: grid; grid-template-columns: minmax(31rem, 5fr) 7fr; gap: 3.5rem; align-items: center; }
 .controls-row { grid-template-columns: 1.35fr 1fr; gap: 2.5rem; }
 .table-wrap { overflow-x: auto; }
 .result-table th, .result-table td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; vertical-align: bottom; }

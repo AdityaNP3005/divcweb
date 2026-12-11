@@ -24,8 +24,8 @@ SQUARE = {"closeup_side": ((0, 1080), (360, 1440))}  # square crop of 16:9 views
 FIGS = {
     "fig2": "Fig2",
     "fig3": "fig3_eval_error",
-    "fig5_controls": "fig6_controls",
-    "fig7_robustness": "fig5_robustness",
+    "fig5_controls": "fig5_controls_training",
+    "fig6_robustness": "fig6_robustness",
 }
 
 
