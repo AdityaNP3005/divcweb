@@ -56,7 +56,7 @@
       <h2 class="subtitle has-text-centered">
         DivC-PPO assigns each Cartesian axis its own reward stream, advantage, and clipped probability ratio.
       </h2>
-      <p class="has-text-centered is-size-7 note">Same object placement for both policies, seed 42, real time. DivC-PPO reaches stable success after 1.57&nbsp;s, where its clip ends. PPO never becomes stable and ends at 1.96&nbsp;mm at the 7&nbsp;s time limit, a near-target failure. Traces show the absolute error per axis on a log scale, with the 1&nbsp;mm box shaded. <a href="#" id="replay">Replay</a></p>
+      <p class="has-text-centered is-size-7 note">Same object placement for both policies, seed 42, real time. DivC-PPO reaches stable success after 1.57&nbsp;s and PPO after 2.30&nbsp;s, where each clip ends. Traces show the absolute error per axis on a log scale, with the 1&nbsp;mm box shaded. <a href="#" id="replay">Replay</a></p>
     </div>
   </div>
 </section>
@@ -160,7 +160,7 @@
       <img class="figure" src="static/img/fig6_robustness.webp" width="2000" height="1032" alt="Stable success of PPO and DivC-PPO across bounding-box noise, placement radius, and action scale." loading="lazy">
       <p class="caption">(a) Bounding-box noise, (b) placement radius, and (c) action scale. Markers show the mean over five seeds and bars the range over seeds.</p>
     </div>
-    <p class="has-text-centered lead exp-intro">Each tab below replays one placement for both policies, chosen so that each final error lies near that policy's seed-42 median under the condition. Clips play at 2&times; speed and end at stable success or at the 7&nbsp;s time limit.</p>
+    <p class="has-text-centered lead exp-intro">Each tab below replays one placement for both policies. Clips play at 2&times; speed and end at stable success or at the 7&nbsp;s time limit.</p>
     <div class="tabs is-toggle is-centered exp-tabs">
       <ul>
         <li class="is-active"><a data-exp="ood14">Object 14&nbsp;cm away</a></li>
@@ -168,9 +168,9 @@
         <li><a data-exp="scale">Action scale 30&nbsp;mm</a></li>
       </ul>
     </div>
-    <p class="has-text-centered lead exp-text" data-exp="ood14">Object placed 14&nbsp;cm from the nominal point, outside the &plusmn;4&nbsp;cm training range. Over five seeds: DivC-PPO 1.530&nbsp;mm and 46.2% stable success, PPO 16.879&nbsp;mm and 6.6%. This episode: DivC-PPO 1.46&nbsp;mm, PPO 5.45&nbsp;mm.</p>
-    <p class="has-text-centered lead exp-text" data-exp="noise" hidden>Gaussian noise with &sigma;&nbsp;=&nbsp;0.32&nbsp;px on the bounding-box center, the largest level at which DivC-PPO keeps its advantage. Over five seeds: DivC-PPO 0.613&nbsp;mm and 85.8% stable success, PPO 1.195&nbsp;mm and 44.4%. This episode: both reach stable success, DivC-PPO after 1.50&nbsp;s at 0.52&nbsp;mm and PPO after 2.80&nbsp;s at 1.12&nbsp;mm.</p>
-    <p class="has-text-centered lead exp-text" data-exp="scale" hidden>Action scale of 30&nbsp;mm instead of the 15&nbsp;mm used in training, where DivC-PPO fails. Over five seeds: DivC-PPO 9.105&nbsp;mm and 0.4% stable success, PPO 7.880&nbsp;mm and 6.0%. This episode: DivC-PPO 8.38&nbsp;mm, PPO 6.11&nbsp;mm.</p>
+    <p class="has-text-centered lead exp-text" data-exp="ood14">Object placed 14&nbsp;cm from the nominal point, outside the &plusmn;4&nbsp;cm training range. Over five seeds: DivC-PPO 1.530&nbsp;mm and 46.2% stable success, PPO 16.879&nbsp;mm and 6.6%. This episode: DivC-PPO 1.46&nbsp;mm, PPO 6.22&nbsp;mm.</p>
+    <p class="has-text-centered lead exp-text" data-exp="noise" hidden>Gaussian noise with &sigma;&nbsp;=&nbsp;0.32&nbsp;px on the bounding-box center, the largest level at which DivC-PPO keeps its advantage. Over five seeds: DivC-PPO 0.613&nbsp;mm and 85.8% stable success, PPO 1.195&nbsp;mm and 44.4%. This episode: DivC-PPO reaches stable success after 1.50&nbsp;s at 0.52&nbsp;mm, and PPO ends at 1.57&nbsp;mm without becoming stable.</p>
+    <p class="has-text-centered lead exp-text" data-exp="scale" hidden>Action scale of 30&nbsp;mm instead of the 15&nbsp;mm used in training, where DivC-PPO fails. Over five seeds: DivC-PPO 9.105&nbsp;mm and 0.4% stable success, PPO 7.880&nbsp;mm and 6.0%. This episode: DivC-PPO 8.38&nbsp;mm, PPO 9.06&nbsp;mm.</p>
     <div class="views">
       <div class="wide">
         <p class="view-title">Wide view</p>

@@ -3,7 +3,8 @@
 Run: python3 tools/build_assets.py
 Needs pdftocairo, ImageMagick `convert`, and OpenCV with a VP9 WebM writer.
 All videos come from frames rendered by DualHeadPPO/tools/play_paper_capture.py
-(Ablation 15, seed 42, deterministic policy). No new rollouts are made here.
+(seed 42, deterministic policy; DivC-PPO from Ablation 15, PPO from the shared-terms-3x retrain of 10 Dec 2026).
+No new rollouts are made here.
 """
 import json
 import subprocess
@@ -150,7 +151,7 @@ CONDITIONS = {"p85": 10, "ood14": 20, "noise": 20, "scale": 20}  # fps: 10 is re
 def videos():
     # teaser: fixed camera az60, one frame per 3 policy steps -> 10 fps is real time
     teaser_crop = ((40, 1080), (700, 1856))
-    # PPO episode at its 85th-percentile final error (1.9 mm, never stable), same placement replayed for DivC-PPO
+    # placement of the 1x PPO 85th-percentile episode; the 3x PPO reaches stable success here after 2.30 s
     clips = {k: [frame(f"{k}_p85_v2_s42", r, "fixed_az60", (720, 648), teaser_crop) for r in episode(f"{k}_p85_v2_s42", 0)]
              for k in ("divc", "ppo")}
     n = max(map(len, clips.values())) + 12
