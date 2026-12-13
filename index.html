@@ -132,7 +132,7 @@
     </div>
 
     <h3 class="title is-4 has-text-centered">Ablation study</h3>
-    <p class="has-text-centered lead">Four controls trained with the same setup and evaluated under the nominal condition (five seeds, 1,024 episodes each). Without per-axis ratios the error rises from 0.339 to 0.668&nbsp;mm, and without per-axis advantages it returns to the PPO level. The gain also requires the correct axis mapping, and one scalar critic matches a three-head critic.</p>
+    <p class="has-text-centered lead">Four ablation variants trained with the same setup and evaluated under the nominal condition (five seeds, 1,024 episodes each). Without per-axis ratios the error rises from 0.339 to 0.668&nbsp;mm, and without per-axis advantages it returns to the PPO level. The gain also requires the correct axis mapping, and one scalar critic matches a three-head critic.</p>
     <div class="result-row controls-row">
       <div class="table-wrap">
         <table class="table is-fullwidth result-table controls-table">
@@ -150,7 +150,7 @@
       </div>
       <div>
         <img class="figure" src="static/img/fig5_controls.webp?v=2" width="2000" height="1392" alt="Final 3-D error of each training episode for DivC-PPO and the ablation controls, log scale." loading="lazy">
-        <p class="caption">DivC-PPO stays below every credit-assignment control after the first update. Final 3-D error of each training episode on a log scale, averaged over five seeds. The errors are higher than in the table because actions are sampled during training. DivC-PPO falls below 20&nbsp;mm first, after 0.20 million environment steps compared with 0.29 and 0.39 million for w/o per-axis adv. and w/o per-axis ratio, and ends at 4.2&nbsp;mm compared with 6.9 and 5.0&nbsp;mm.</p>
+        <p class="caption">DivC-PPO stays below every ablation variant after the first update. Final 3-D error of each training episode on a log scale, averaged over five seeds. The errors are higher than in the table because actions are sampled during training. DivC-PPO falls below 20&nbsp;mm first, after 0.20 million environment steps compared with 0.29 and 0.39 million for w/o per-axis adv. and w/o per-axis ratio, and ends at 4.2&nbsp;mm compared with 6.9 and 5.0&nbsp;mm.</p>
       </div>
     </div>
 
