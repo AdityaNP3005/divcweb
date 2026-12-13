@@ -140,17 +140,17 @@
           <tbody>
             <tr><td>DivC-PPO</td><td>per-axis</td><td>per-axis</td><td>0.339 &plusmn; 0.056</td><td class="ours">99.98 &plusmn; 0.04</td></tr>
             <tr><td>w/o per-axis ratio</td><td>per-axis</td><td>single</td><td>0.668 &plusmn; 0.109</td><td>91.86 &plusmn; 8.15</td></tr>
-            <tr><td>w/o per-axis adv.</td><td>single</td><td>per-axis</td><td>1.204 &plusmn; 0.461</td><td>53.07 &plusmn; 28.38</td></tr>
+            <tr><td>w/o per-axis advantage</td><td>single</td><td>per-axis</td><td>1.204 &plusmn; 0.461</td><td>53.07 &plusmn; 28.38</td></tr>
             <tr><td>w/o axis mapping</td><td>scrambled</td><td>per-axis</td><td>174.5 &plusmn; 157.8</td><td>0.00 &plusmn; 0.00</td></tr>
             <tr><td>PPO</td><td>single</td><td>single</td><td>1.135 &plusmn; 0.437</td><td>56.37 &plusmn; 28.13</td></tr>
             <tr><td>w/ three-head critic</td><td>per-axis</td><td>per-axis</td><td class="ours">0.317 &plusmn; 0.051</td><td>99.88 &plusmn; 0.26</td></tr>
           </tbody>
         </table>
-        <p class="caption left">In w/o axis mapping, the X stream receives the Y-axis reward, the Y stream the Z-axis reward, and the Z stream the X-axis reward. w/o per-axis ratio keeps per-axis rewards and advantages but shares one probability ratio, and w/o per-axis adv. uses a single advantage with per-axis ratios and clipping. w/ three-head critic adds one value head per reward stream (+130 critic parameters) and misses stable success in six episodes compared with one for DivC-PPO.</p>
+        <p class="caption left">In w/o axis mapping, the X stream receives the Y-axis reward, the Y stream the Z-axis reward, and the Z stream the X-axis reward. w/o per-axis ratio keeps per-axis rewards and advantages but shares a single probability ratio, and w/o per-axis advantage uses a single advantage with per-axis ratios and clipping. w/ three-head critic adds one value head per reward stream (+130 critic parameters) and misses stable success in six episodes compared with one for DivC-PPO.</p>
       </div>
       <div>
-        <img class="figure" src="static/img/fig5_controls.webp?v=2" width="2000" height="1392" alt="Final 3-D error of each training episode for DivC-PPO and the ablation variants, log scale." loading="lazy">
-        <p class="caption">DivC-PPO stays below every ablation variant after the first update. Final 3-D error of each training episode on a log scale, averaged over five seeds. The errors are higher than in the table because actions are sampled during training. DivC-PPO falls below 20&nbsp;mm first, after 0.20 million environment steps compared with 0.29 and 0.39 million for w/o per-axis adv. and w/o per-axis ratio, and ends at 4.2&nbsp;mm compared with 6.9 and 5.0&nbsp;mm.</p>
+        <img class="figure" src="static/img/fig5_controls.webp?v=3" width="2000" height="1392" alt="Final 3-D error of each training episode for DivC-PPO and the ablation variants, log scale." loading="lazy">
+        <p class="caption">DivC-PPO stays below every ablation variant after the first update. Final 3-D error of each training episode on a log scale, averaged over five seeds. The errors are higher than in the table because actions are sampled during training. DivC-PPO falls below 20&nbsp;mm first, after 0.20 million environment steps compared with 0.29 and 0.39 million for w/o per-axis advantage and w/o per-axis ratio, and ends at 4.2&nbsp;mm compared with 6.9 and 5.0&nbsp;mm.</p>
       </div>
     </div>
 
