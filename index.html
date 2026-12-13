@@ -77,9 +77,7 @@
 <section class="section">
   <div class="container is-max-widescreen">
     <h2 class="title is-3 has-text-centered">Method</h2>
-    <img class="figure figure-compact" style="margin-bottom: 0" src="static/img/fig1.webp" width="2000" height="1477" alt="DivC-PPO task and credit assignment: the UR10e observes the cylinder through a wrist RGB-D camera and holds the tool point within 1 mm of the target top; standard PPO scores the whole action with one advantage and probability ratio, while DivC-PPO assigns separate X, Y, and Z reward, advantage, and ratio streams to one shared actor." loading="lazy">
-    <p class="caption">DivC-PPO aligns PPO credit to each Cartesian axis for sub-millimeter vision-guided positioning. (a)&nbsp;The UR10e observes the cylinder through a wrist RGB-D camera (YOLO11n bounding box and depth) and holds the tool point within 1&nbsp;mm of the target top. (b)&nbsp;Standard PPO scores the whole action with one advantage and probability ratio, coupling errors across axes. (c)&nbsp;DivC-PPO assigns separate X, Y, and Z reward, advantage, and ratio streams to one shared actor.</p>
-    <img class="figure" style="margin-top: 2.5rem" src="static/img/fig2.webp" width="2000" height="739" alt="Overview of DivC-PPO: per-axis reward streams, one critic value as the shared baseline, per-axis clipped surrogates summed into the policy loss, and the Cartesian action converted to joint commands using inverse kinematics." loading="lazy">
+    <img class="figure" src="static/img/fig2.webp?v=2" width="2000" height="591" alt="Overview of DivC-PPO: YOLO11n and wrist depth form the 12-D observation, a shared actor outputs Cartesian increments converted by inverse kinematics, one scalar critic gives the baseline for the X, Y, and Z reward streams, and the per-axis clipped surrogates are summed into the policy loss." loading="lazy">
     <p class="caption">Rewards from the simulator state are split into one stream per Cartesian axis, with shared reward terms copied to all three axes. One scalar critic gives the baseline <i>V<sub>&phi;</sub></i> for every stream and is updated by <i>L<sub>V</sub></i>. The per-axis clipped surrogates are summed into the policy loss. The actor and critic share the 12-D observation. The actor output <i>a<sub>t</sub></i> is clipped to [&minus;1,&nbsp;1], scaled by 15&nbsp;mm, and converted to joint commands using inverse kinematics.</p>
   </div>
 </section>
@@ -103,7 +101,7 @@
         <p class="caption left">Stable success: the tool point stays inside the 1&nbsp;mm per-axis target box for 20 consecutive control steps (&asymp;0.67&nbsp;s). Near-target failure: the episode enters the 2&nbsp;mm per-axis box but never reaches stable success.</p>
       </div>
       <div>
-        <img class="figure" src="static/img/fig3.webp" width="2000" height="1421" alt="Cumulative distribution of the 3-D error and final X–Y error of each episode for PPO and DivC-PPO." loading="lazy">
+        <img class="figure" src="static/img/fig3.webp?v=2" width="2000" height="1189" alt="Cumulative distribution of the 3-D error and final X–Y error of each episode for PPO and DivC-PPO." loading="lazy">
         <p class="caption">(a) Cumulative distribution of the 3-D error, dashed line at 1&nbsp;mm. (b) Final X&ndash;Y error of each episode, with the 1&nbsp;mm box dashed and means as crosses.</p>
       </div>
     </div>
@@ -151,7 +149,7 @@
         <p class="caption left">Scrambled mapping assigns each axis the reward of another axis. Three-head critic adds one value head per reward stream (+130 critic parameters) and ends with six failed episodes compared with one for DivC-PPO.</p>
       </div>
       <div>
-        <img class="figure" src="static/img/fig5_controls.webp" width="2000" height="1160" alt="Final 3-D error of each training episode for DivC-PPO and the ablation controls, log scale." loading="lazy">
+        <img class="figure" src="static/img/fig5_controls.webp?v=2" width="2000" height="1392" alt="Final 3-D error of each training episode for DivC-PPO and the ablation controls, log scale." loading="lazy">
         <p class="caption">DivC-PPO stays below every credit-assignment control after the first update. Final 3-D error of each training episode on a log scale, averaged over five seeds. The errors are higher than in the table because actions are sampled during training.</p>
       </div>
     </div>
@@ -159,7 +157,7 @@
     <h3 class="title is-4 has-text-centered">Deployment perturbations</h3>
     <p class="has-text-centered lead">The policies are evaluated without retraining across detection noise, a wider placement radius, and larger action scales (100 episodes per condition and seed). DivC-PPO stays ahead under small noise and a wider placement radius but degrades faster under large noise and action-scale mismatch.</p>
     <div class="figure-compact">
-      <img class="figure" src="static/img/fig6_robustness.webp" width="2000" height="1032" alt="Stable success of PPO and DivC-PPO across bounding-box noise, placement radius, and action scale." loading="lazy">
+      <img class="figure" src="static/img/fig6_robustness.webp?v=2" width="2000" height="1032" alt="Stable success of PPO and DivC-PPO across bounding-box noise, placement radius, and action scale." loading="lazy">
       <p class="caption">(a) Bounding-box noise, (b) placement radius, and (c) action scale. Markers show the mean over five seeds and bars the range over seeds.</p>
     </div>
     <p class="has-text-centered lead exp-intro">Each tab below replays one placement for both policies. Clips play at 2&times; speed and end at stable success or at the 7&nbsp;s time limit.</p>

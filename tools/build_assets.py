@@ -23,7 +23,6 @@ SQUARE_MACRO = ((0, 1080), (420, 1500))
 SQUARE = {"closeup_side": ((0, 1080), (360, 1440))}  # square crop of 16:9 views around the gripper
 
 FIGS = {
-    "fig1": "Fig1",
     "fig2": "Fig2",
     "fig3": "fig3_eval_error",
     "fig5_controls": "fig5_controls_training",
