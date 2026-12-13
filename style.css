@@ -84,11 +84,3 @@ video.result { display: block; width: 100%; height: auto; border-radius: 10px; b
 .views video.result { margin-bottom: 0; }
 .exp-tabs { margin-top: 1.5rem; }
 .views > .side-only { max-width: 72%; width: 100%; margin: 0 auto; }
-@media (max-width: 600px) {
-  .result-table { font-size: .62rem; }
-  .result-table th, .result-table td { padding: .35em .15em; }
-  .result-table th { white-space: normal; }
-}
-@media (max-width: 380px) {
-  .controls-table th, .controls-table td { padding: .3em .1em; }
-}
