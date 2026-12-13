@@ -13,7 +13,7 @@ The page is static HTML and CSS. It has no build step and no JavaScript framewor
 |---|---|
 | Teaser: synchronized DivC-PPO and PPO episode with per-axis error traces | Isaac Sim rollout, seed 42 |
 | Abstract | Paper abstract |
-| Method | Paper Fig. 2 and its caption |
+| Method | Paper Fig. 1 and Fig. 2 with their captions |
 | Results table and error distribution | Paper Table III and Fig. 3 |
 | Front and side views of the teaser episode | Isaac Sim rollout, seed 42 |
 | Ablation study (per-axis advantage and ratio controls, scrambled mapping, three-head critic) | Paper Table IV and Fig. 5 |
