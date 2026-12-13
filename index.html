@@ -149,7 +149,7 @@
         <p class="caption left">In w/o axis mapping, the X stream receives the Y-axis reward, the Y stream the Z-axis reward, and the Z stream the X-axis reward. w/o per-axis ratio keeps per-axis rewards and advantages but shares one probability ratio, and w/o per-axis adv. uses a single advantage with per-axis ratios and clipping. w/ three-head critic adds one value head per reward stream (+130 critic parameters) and misses stable success in six episodes compared with one for DivC-PPO.</p>
       </div>
       <div>
-        <img class="figure" src="static/img/fig5_controls.webp?v=2" width="2000" height="1392" alt="Final 3-D error of each training episode for DivC-PPO and the ablation controls, log scale." loading="lazy">
+        <img class="figure" src="static/img/fig5_controls.webp?v=2" width="2000" height="1392" alt="Final 3-D error of each training episode for DivC-PPO and the ablation variants, log scale." loading="lazy">
         <p class="caption">DivC-PPO stays below every ablation variant after the first update. Final 3-D error of each training episode on a log scale, averaged over five seeds. The errors are higher than in the table because actions are sampled during training. DivC-PPO falls below 20&nbsp;mm first, after 0.20 million environment steps compared with 0.29 and 0.39 million for w/o per-axis adv. and w/o per-axis ratio, and ends at 4.2&nbsp;mm compared with 6.9 and 5.0&nbsp;mm.</p>
       </div>
     </div>
