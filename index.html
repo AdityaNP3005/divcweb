@@ -77,7 +77,7 @@
 <section class="section">
   <div class="container is-max-widescreen">
     <h2 class="title is-3 has-text-centered">Method</h2>
-    <img class="figure" src="static/img/fig2.webp?v=4" width="2000" height="591" alt="Overview of DivC-PPO: YOLO11n and wrist depth form the 12-D observation, an actor outputs Cartesian increments converted by inverse kinematics, one scalar critic gives the baseline for the X, Y, and Z reward streams, and the per-axis clipped surrogates are summed into the policy loss." loading="lazy">
+    <img class="figure" src="static/img/fig2.webp?v=4" width="2000" height="623" alt="Overview of DivC-PPO: YOLO11n and wrist depth form the 12-D observation, an actor outputs Cartesian increments converted by inverse kinematics, one scalar critic gives the baseline for the X, Y, and Z reward streams, and the per-axis clipped surrogates are summed into the policy loss." loading="lazy">
     <p class="caption">Rewards from the simulator state are split into one stream per Cartesian axis, with shared reward terms copied to all three axes. One scalar critic gives the baseline <i>V<sub>&phi;</sub></i> for every stream and is updated by <i>L<sub>V</sub></i>. The per-axis clipped surrogates are summed into the policy loss. The actor and critic share the 12-D observation. The actor output <i>a<sub>t</sub></i> is clipped to [&minus;1,&nbsp;1], scaled by 15&nbsp;mm, and converted to joint commands using inverse kinematics.</p>
   </div>
 </section>
