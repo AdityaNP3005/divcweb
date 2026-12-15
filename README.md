@@ -14,10 +14,10 @@ The page is static HTML and CSS. It has no build step and no JavaScript framewor
 | Teaser: synchronized DivC-PPO and PPO episode with per-axis error traces | Isaac Sim rollout, seed 42 |
 | Abstract | Paper abstract |
 | Method | Paper Fig. 2 and its caption |
-| Results table and error distribution | Paper Table III and Fig. 3 |
+| Results table (six RL methods) and error distribution | Paper Table III and Fig. 3 |
 | Front and side views of the teaser episode | Isaac Sim rollout, seed 42 |
-| Ablation study (w/o per-axis ratio, w/o per-axis adv., w/o axis mapping, w/ three-head critic) | Paper Table IV and Fig. 5 |
-| Deployment perturbations (14 cm placement, detection noise, action scale) | Paper Fig. 6, Table V, and Isaac Sim rollouts, seed 42 |
+| Ablation study (w/o per-axis ratio, w/o per-axis adv., w/o axis mapping, w/ three-head critic) | Paper Table IV and Fig. 4 |
+| Deployment perturbations (14 cm placement, detection noise, action scale) | Paper Fig. 5, Table V, and Isaac Sim rollouts, seed 42 |
 
 The text and five-seed numbers come from the paper. The per-episode numbers come from the logs of the rendered rollouts. In every comparison video, both policies start from the same object placement.
 
