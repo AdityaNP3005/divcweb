@@ -6,7 +6,7 @@
 <title>DivC-PPO</title>
 <meta name="description" content="DivC-PPO gives each Cartesian axis its own reward stream, advantage, and clipped probability ratio in PPO.">
 <meta property="og:title" content="DivC-PPO: Cartesian-Aligned Credit Assignment for Precision Vision-Guided End-Effector Positioning">
-<meta property="og:description" content="DivC-PPO gives each Cartesian axis its own reward stream, advantage, and clipped probability ratio in PPO, reaching 0.339 mm 3-D error and 99.98% stable success.">
+<meta property="og:description" content="DivC-PPO gives each Cartesian axis its own reward stream, advantage, and clipped probability ratio in PPO, reaching 0.338 mm 3-D error and 100% stable success.">
 <meta property="og:image" content="static/img/fig2.webp">
 <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.4/css/bulma.min.css">
@@ -24,7 +24,7 @@
         <span class="author-block">Van-Linh Nguyen<sup>2</sup></span>
       </div>
       <div class="is-size-6 publication-authors affil">
-        <span class="author-block"><sup>1</sup>AIMHI, National Chung Cheng University,</span>
+        <span class="author-block"><sup>1</sup>International Master Program in Smart Manufacturing, National Chung Cheng University,</span>
         <span class="author-block"><sup>2</sup>Dept. of Computer Science and Information Engineering, National Chung Cheng University</span>
       </div>
       <div class="publication-links">
@@ -67,7 +67,7 @@
       <div class="column">
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
-          <p>Vision-guided positioning requires converting visual errors into precise Cartesian corrections. Standard PPO assigns one advantage and one probability ratio to the whole action, so an error on one axis can penalize correct motion on the other axes. Based on this limitation, this study proposes Divide-Credit PPO (DivC-PPO), a Cartesian-aligned credit assignment method that addresses this problem by giving each axis its own reward stream, advantage, and clipped probability ratio. On a simulated UR10e task with wrist-camera detections and a fixed object height, DivC-PPO reaches 0.339&nbsp;mm 3-D error and 99.98% stable success over five seeds. In nominal evaluation, it outperforms PPO, TRPO, A2C, and TD3 at equal steps, cutting PPO error from 1.135&nbsp;mm, and reaches lower mean error with tighter seed spread than SAC in about 50 times fewer updates. An ablation shows that per-axis reward streams and advantages lower the PPO error to 0.668&nbsp;mm and per-axis ratios lower it further to 0.339&nbsp;mm. The gain also requires the correct axis mapping, and one scalar critic performs similarly to a three-head critic. Under deployment perturbations, DivC-PPO stays ahead of PPO, TRPO, A2C, and TD3 under wider target placement and sub-pixel noise up to 0.32&nbsp;px, and keeps the lowest error at 12 and 14&nbsp;cm. It is less tolerant to detection noise than off-policy SAC, and both degrade sharply under large noise and action-scale mismatch. Aligning PPO credit to the Cartesian task frame reaches sub-millimeter precision with on-policy efficiency.</p>
+          <p>In vision-guided Cartesian positioning, standard reinforcement learning methods evaluate the full three-axis action with a single scalar credit signal, so an error on one axis can penalize accurate motion on the others. Based on this limitation, this study proposes Divide-Credit PPO (DivC-PPO), which separates reward streams, advantages, and clipped probability ratios along each Cartesian axis using a single scalar critic. Because each axis error directly matches its own command, this design avoids cross-axis credit interference without adding network parameters. On a simulated fixed-height UR10e wrist-camera task, DivC-PPO reaches 0.338&nbsp;mm 3-D error and 100% stable success across five seeds. At equal environment steps, it outperforms PPO, TRPO, A2C, and TD3 and reaches lower error with tighter seed spread than SAC in about 50 times fewer updates. Ablations confirm that per-axis advantages and ratios act jointly under the correct axis mapping, and one scalar critic matches a three-head critic. Aligning policy credit to the Cartesian task frame delivers sub-millimeter visual positioning with on-policy efficiency.</p>
         </div>
       </div>
     </div>
@@ -100,20 +100,22 @@
         </thead>
         <tbody>
           <tr class="group-row"><td colspan="5">On-policy</td></tr>
-          <tr class="ours-row"><td>DivC-PPO</td><td class="ours">0.339 &plusmn; 0.056</td><td class="ours">99.98 &plusmn; 0.04</td><td class="ours">0.02 &plusmn; 0.04</td><td>1.57 &plusmn; 0.03</td></tr>
+          <tr class="ours-row"><td>DivC-PPO</td><td class="ours">0.338 &plusmn; 0.055</td><td class="ours">100.00 &plusmn; 0.00</td><td class="ours">0.00 &plusmn; 0.00</td><td>1.56 &plusmn; 0.04</td></tr>
           <tr><td>TRPO</td><td>0.801 &plusmn; 0.258</td><td>74.45 &plusmn; 20.92</td><td>25.55 &plusmn; 20.92</td><td>1.71 &plusmn; 0.09</td></tr>
           <tr><td>PPO</td><td>1.135 &plusmn; 0.437</td><td>56.37 &plusmn; 28.13</td><td>42.68 &plusmn; 26.90</td><td>2.15 &plusmn; 0.29</td></tr>
           <tr><td>A2C</td><td>19.224 &plusmn; 26.490</td><td>36.80 &plusmn; 39.15</td><td>25.84 &plusmn; 26.56</td><td>1.65 &plusmn; 0.15<sup>*</sup></td></tr>
           <tr class="group-row"><td colspan="5">Off-policy</td></tr>
           <tr><td>SAC</td><td>0.428 &plusmn; 0.150</td><td>99.22 &plusmn; 1.75</td><td>0.78 &plusmn; 1.75</td><td class="ours">1.54 &plusmn; 0.05</td></tr>
           <tr><td>TD3</td><td>0.829 &plusmn; 0.494</td><td>80.41 &plusmn; 25.46</td><td>17.68 &plusmn; 21.89</td><td>1.63 &plusmn; 0.08</td></tr>
+          <tr class="group-row"><td colspan="5">Classical reference</td></tr>
+          <tr><td>P-IBVS</td><td>0.256 &plusmn; 0.001</td><td>100.00 &plusmn; 0.00</td><td>0.00 &plusmn; 0.00</td><td>1.52 &plusmn; 0.00</td></tr>
         </tbody>
       </table>
-      <p class="caption left"><sup>*</sup>Mean over the three A2C seeds with successful episodes. Stable success: the tool point stays inside the 1&nbsp;mm per-axis target box for 20 consecutive control steps (&asymp;0.67&nbsp;s). Near-target failure: the episode enters the 2&nbsp;mm per-axis box at least once but never reaches stable success. DivC-PPO cuts PPO error by 70% and reaches lower mean error with tighter seed spread than SAC using about 50 times fewer gradient updates.</p>
+      <p class="caption left">Best RL values in bold. <sup>*</sup>Mean over the three A2C seeds with successful episodes. Stable success: the tool point stays inside the 1&nbsp;mm per-axis target box for 20 consecutive control steps (&asymp;0.67&nbsp;s). Near-target failure: the episode enters the 2&nbsp;mm per-axis box at least once but never reaches stable success. DivC-PPO cuts PPO error by 70% and reaches lower mean error with tighter seed spread than SAC using about 50 times fewer gradient updates.</p>
     </div>
 
     <div class="figure-wide">
-      <img class="figure" src="static/img/fig3.webp?v=3" width="2000" height="586" alt="Nominal deterministic evaluation across six RL methods: (a) error CDF, (b) final X-Y error for DivC-PPO, SAC, and PPO, and (c) per-seed stable success." loading="lazy">
+      <img class="figure" src="static/img/fig3.webp?v=4" width="2000" height="586" alt="Nominal deterministic evaluation across six RL methods: (a) error CDF, (b) final X-Y error for DivC-PPO, SAC, and PPO, and (c) per-seed stable success." loading="lazy">
       <p class="caption">Nominal deterministic evaluation across six RL methods (five seeds, 1,024 episodes each). (a)&nbsp;Pooled CDF of final 3-D error with the 1&nbsp;mm threshold dashed. (b)&nbsp;Final X&ndash;Y error for DivC-PPO, SAC, and PPO with the 1&nbsp;mm target box dashed and crosses marking means. The Z error stays below 0.001&nbsp;mm because the policy descends to the Z floor. (c)&nbsp;Per-seed stable success with bars marking five-seed means.</p>
     </div>
 
@@ -143,13 +145,13 @@
     </div>
 
     <h3 class="title is-4 has-text-centered">Ablation study</h3>
-    <p class="has-text-centered lead">Four ablation variants trained with the same setup and evaluated under the nominal condition (five seeds, 1,024 episodes each). Without per-axis ratios the error rises from 0.339 to 0.668&nbsp;mm, and without per-axis advantages it returns to the PPO level. The gain also requires the correct axis mapping, and one scalar critic matches a three-head critic.</p>
+    <p class="has-text-centered lead">Four ablation variants trained with the same setup and evaluated under the nominal condition (five seeds, 1,024 episodes each). Without per-axis ratios the error rises from 0.338 to 0.668&nbsp;mm, and without per-axis advantages it returns to the PPO level. The gain also requires the correct axis mapping, and one scalar critic matches a three-head critic.</p>
     <div class="result-row controls-row">
       <div class="table-wrap">
         <table class="table is-fullwidth result-table controls-table">
           <thead><tr><th>Variant</th><th>Advantage</th><th>Ratio</th><th>3-D error<br>(mm)</th><th>Stable<br>success (%)</th></tr></thead>
           <tbody>
-            <tr class="ours-row"><td>DivC-PPO</td><td>per-axis</td><td>per-axis</td><td>0.339 &plusmn; 0.056</td><td class="ours">99.98 &plusmn; 0.04</td></tr>
+            <tr class="ours-row"><td>DivC-PPO</td><td>per-axis</td><td>per-axis</td><td>0.338 &plusmn; 0.055</td><td class="ours">100.00 &plusmn; 0.00</td></tr>
             <tr><td>w/o per-axis ratio</td><td>per-axis</td><td>single</td><td>0.668 &plusmn; 0.109</td><td>91.86 &plusmn; 8.15</td></tr>
             <tr><td>w/o per-axis advantage</td><td>single</td><td>per-axis</td><td>1.204 &plusmn; 0.461</td><td>53.07 &plusmn; 28.38</td></tr>
             <tr><td>w/o axis mapping</td><td>scrambled</td><td>per-axis</td><td>174.5 &plusmn; 157.8</td><td>0.00 &plusmn; 0.00</td></tr>
@@ -157,19 +159,19 @@
             <tr><td>w/ three-head critic</td><td>per-axis</td><td>per-axis</td><td class="ours">0.317 &plusmn; 0.051</td><td>99.88 &plusmn; 0.26</td></tr>
           </tbody>
         </table>
-        <p class="caption left">In w/o axis mapping, the X stream receives the Y-axis reward, the Y stream the Z-axis reward, and the Z stream the X-axis reward. w/o per-axis ratio keeps per-axis rewards and advantages but shares a single probability ratio, and w/o per-axis advantage uses a single advantage with per-axis ratios and clipping. w/ three-head critic adds one value head per reward stream (+130 critic parameters) and misses stable success in six episodes compared with one for DivC-PPO.</p>
+        <p class="caption left">In w/o axis mapping, the X stream receives the Y-axis reward, the Y stream the Z-axis reward, and the Z stream the X-axis reward. w/o per-axis ratio keeps per-axis rewards and advantages but shares a single probability ratio, and w/o per-axis advantage uses a single advantage with per-axis ratios and clipping. w/ three-head critic adds one value head per reward stream (+130 critic parameters) and misses stable success in six episodes compared with zero for DivC-PPO.</p>
       </div>
       <div>
-        <img class="figure" src="static/img/fig5_controls.webp?v=4" width="2000" height="1056" alt="Training curves for DivC-PPO, PPO, and three ablation variants: (a) final 3-D error on a log scale and (b) episode return." loading="lazy">
+        <img class="figure" src="static/img/fig5_controls.webp?v=5" width="2000" height="1056" alt="Training curves for DivC-PPO, PPO, and three ablation variants: (a) final 3-D error on a log scale and (b) episode return." loading="lazy">
         <p class="caption">DivC-PPO stays ahead of PPO and every plotted ablation variant during training (five-seed mean). (a)&nbsp;Final 3-D error of each training episode on a log scale. (b)&nbsp;Episode return evaluated with the same reward weights. Errors are higher than in the table because actions are sampled during training. DivC-PPO drops below 20&nbsp;mm at 0.20 million environment steps, ahead of w/o per-axis advantage at 0.29, PPO at 0.33, and w/o per-axis ratio at 0.39, and ends at 4.2&nbsp;mm against 6.9, 7.1, and 5.0&nbsp;mm.</p>
       </div>
     </div>
 
     <h3 class="title is-4 has-text-centered">Deployment perturbations</h3>
-    <p class="has-text-centered lead">All six RL methods are evaluated without retraining across bounding-box noise, wider target placement, and larger action scales (100 episodes per condition and seed). DivC-PPO stays ahead of PPO, TRPO, A2C, and TD3 up to 14&nbsp;cm placement distance and sub-pixel noise up to 0.32&nbsp;px, and keeps the lowest error at 12 and 14&nbsp;cm. It trails off-policy SAC under detection noise, and every method drops near zero stable success from 0.96&nbsp;px noise and 30&nbsp;mm action scales.</p>
+    <p class="has-text-centered lead">All six RL methods are evaluated without retraining across bounding-box noise, wider target placement, and larger action scales (100 episodes per condition and seed), with calibrated P-IBVS included in the table as a classical reference. DivC-PPO stays ahead of PPO, TRPO, A2C, and TD3 up to 14&nbsp;cm placement distance and sub-pixel noise up to 0.32&nbsp;px, and keeps the lowest RL error across 10&ndash;14&nbsp;cm. It trails off-policy SAC under detection noise, and every RL method drops near zero stable success from 0.96&nbsp;px noise and 30&nbsp;mm action scales.</p>
     <div class="figure-compact">
-      <img class="figure" src="static/img/fig6_robustness.webp?v=3" width="2000" height="1148" alt="Stable success under deployment perturbations across six RL methods: (a) bounding-box noise, (b) placement radius, and (c) action scale." loading="lazy">
-      <p class="caption">Stable success under deployment perturbations across six RL methods (five-seed mean). (a)&nbsp;Bounding-box noise, (b)&nbsp;placement radius, and (c)&nbsp;action scale.</p>
+      <img class="figure" src="static/img/fig6_robustness.webp?v=4" width="2000" height="1148" alt="Stable success under deployment perturbations across six RL methods: (a) bounding-box noise, (b) placement radius, and (c) action scale." loading="lazy">
+      <p class="caption">Zero-shot stable success across five seeds under deployment perturbations. (a)&nbsp;Bounding-box noise, (b)&nbsp;placement radius, and (c)&nbsp;action scale.</p>
     </div>
     <div class="table-wrap table-centered">
       <table class="table is-fullwidth result-table robust-table">
@@ -182,28 +184,29 @@
             <th>TRPO</th>
             <th>PPO</th>
             <th>A2C</th>
+            <th class="ref-col">P-IBVS</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td class="cond-group" rowspan="6">Noise (px)</td><td>0.064</td><td class="ours-col">0.52</td><td class="ours">0.38</td><td>0.79</td><td>0.96</td><td>1.16</td><td>18.2</td></tr>
-          <tr><td>0.16</td><td class="ours-col">0.54</td><td class="ours">0.39</td><td>0.80</td><td>0.98</td><td>1.16</td><td>18.2</td></tr>
-          <tr><td>0.32</td><td class="ours-col">0.61</td><td class="ours">0.47</td><td>0.85</td><td>1.04</td><td>1.20</td><td>18.3</td></tr>
-          <tr><td>0.64</td><td class="ours-col">0.84</td><td class="ours">0.67</td><td>1.03</td><td>1.22</td><td>1.29</td><td>18.3</td></tr>
-          <tr><td>0.96</td><td class="ours-col">1.10</td><td class="ours">0.91</td><td>1.24</td><td>1.44</td><td>1.41</td><td>18.5</td></tr>
-          <tr><td>1.6</td><td class="ours-col">1.64</td><td class="ours">1.43</td><td>1.72</td><td>1.97</td><td>1.71</td><td>18.7</td></tr>
-          <tr class="group-start"><td class="cond-group" rowspan="5">Radius (cm)</td><td>6</td><td class="ours-col">0.57</td><td class="ours">0.41</td><td>3.02</td><td>1.31</td><td>1.89</td><td>22.8</td></tr>
-          <tr><td>8</td><td class="ours-col">0.66</td><td class="ours">0.53</td><td>8.40</td><td>1.70</td><td>2.50</td><td>29.4</td></tr>
-          <tr><td>10</td><td class="ours-col ours">0.81</td><td>0.82</td><td>14.2</td><td>2.15</td><td>5.07</td><td>78.2</td></tr>
-          <tr><td>12</td><td class="ours-col ours">1.01</td><td>1.31</td><td>18.8</td><td>2.66</td><td>10.3</td><td>105</td></tr>
-          <tr><td>14</td><td class="ours-col ours">1.53</td><td>3.36</td><td>35.5</td><td>3.22</td><td>16.9</td><td>123</td></tr>
-          <tr class="group-start"><td class="cond-group" rowspan="5">Scale (mm)</td><td>20</td><td class="ours-col">0.51</td><td class="ours">0.38</td><td>0.80</td><td>1.35</td><td>1.17</td><td>18.2</td></tr>
-          <tr><td>25</td><td class="ours-col ours">1.57</td><td>1.93</td><td>2.96</td><td>6.60</td><td>3.03</td><td>19.0</td></tr>
-          <tr><td>30</td><td class="ours-col">9.11</td><td>17.0</td><td>13.6</td><td>11.4</td><td class="ours">7.88</td><td>23.9</td></tr>
-          <tr><td>35</td><td class="ours-col">14.8</td><td>19.8</td><td>18.9</td><td>29.9</td><td class="ours">12.4</td><td>32.4</td></tr>
-          <tr><td>40</td><td class="ours-col">18.4</td><td>21.6</td><td>27.6</td><td>74.4</td><td class="ours">15.2</td><td>47.8</td></tr>
+          <tr><td class="cond-group" rowspan="6">Noise (px)</td><td>0.064</td><td class="ours-col">0.50</td><td class="ours">0.38</td><td>0.79</td><td>0.96</td><td>1.16</td><td>18.2</td><td class="ref-col">0.45</td></tr>
+          <tr><td>0.16</td><td class="ours-col">0.53</td><td class="ours">0.39</td><td>0.80</td><td>0.98</td><td>1.16</td><td>18.2</td><td class="ref-col">0.45</td></tr>
+          <tr><td>0.32</td><td class="ours-col">0.60</td><td class="ours">0.47</td><td>0.85</td><td>1.04</td><td>1.20</td><td>18.3</td><td class="ref-col">0.48</td></tr>
+          <tr><td>0.64</td><td class="ours-col">0.82</td><td class="ours">0.67</td><td>1.03</td><td>1.22</td><td>1.29</td><td>18.3</td><td class="ref-col">0.57</td></tr>
+          <tr><td>0.96</td><td class="ours-col">1.08</td><td class="ours">0.91</td><td>1.24</td><td>1.44</td><td>1.41</td><td>18.5</td><td class="ref-col">0.70</td></tr>
+          <tr><td>1.6</td><td class="ours-col">1.63</td><td class="ours">1.43</td><td>1.72</td><td>1.97</td><td>1.71</td><td>18.7</td><td class="ref-col">1.00</td></tr>
+          <tr class="group-start"><td class="cond-group" rowspan="5">Radius (cm)</td><td>6</td><td class="ours-col">0.57</td><td class="ours">0.41</td><td>3.02</td><td>1.31</td><td>1.89</td><td>22.8</td><td class="ref-col">0.44</td></tr>
+          <tr><td>8</td><td class="ours-col">0.66</td><td class="ours">0.53</td><td>8.40</td><td>1.70</td><td>2.50</td><td>29.4</td><td class="ref-col">0.44</td></tr>
+          <tr><td>10</td><td class="ours-col ours">0.82</td><td>0.82</td><td>14.2</td><td>2.15</td><td>5.07</td><td>78.2</td><td class="ref-col">0.44</td></tr>
+          <tr><td>12</td><td class="ours-col ours">1.02</td><td>1.31</td><td>18.8</td><td>2.66</td><td>10.3</td><td>105</td><td class="ref-col">0.44</td></tr>
+          <tr><td>14</td><td class="ours-col ours">1.27</td><td>3.36</td><td>35.5</td><td>3.22</td><td>16.9</td><td>123</td><td class="ref-col">0.44</td></tr>
+          <tr class="group-start"><td class="cond-group" rowspan="5">Scale (mm)</td><td>20</td><td class="ours-col">0.49</td><td class="ours">0.38</td><td>0.80</td><td>1.35</td><td>1.17</td><td>18.2</td><td class="ref-col">0.44</td></tr>
+          <tr><td>25</td><td class="ours-col ours">1.39</td><td>1.93</td><td>2.96</td><td>6.60</td><td>3.03</td><td>19.0</td><td class="ref-col">0.44</td></tr>
+          <tr><td>30</td><td class="ours-col">8.96</td><td>17.0</td><td>13.6</td><td>11.4</td><td class="ours">7.88</td><td>23.9</td><td class="ref-col">0.44</td></tr>
+          <tr><td>35</td><td class="ours-col">14.4</td><td>19.8</td><td>18.9</td><td>29.9</td><td class="ours">12.4</td><td>32.4</td><td class="ref-col">0.43</td></tr>
+          <tr><td>40</td><td class="ours-col">18.2</td><td>21.6</td><td>27.6</td><td>74.4</td><td class="ours">15.2</td><td>47.8</td><td class="ref-col">0.43</td></tr>
         </tbody>
       </table>
-      <p class="caption">Mean 3-D error (mm) under deployment perturbations across five seeds (100 episodes per condition and seed). Lowest error in each row is bold.</p>
+      <p class="caption">Mean 3-D error (mm) under deployment perturbations across five seeds (100 episodes per condition and seed). Best RL error in each row is bold; P-IBVS is a calibrated classical reference.</p>
     </div>
     <p class="has-text-centered lead exp-intro">Each tab below replays one placement for DivC-PPO and PPO. Clips play at 2&times; speed and end at stable success or at the 7&nbsp;s time limit.</p>
     <div class="tabs is-toggle is-centered exp-tabs">
@@ -213,9 +216,9 @@
         <li><a data-exp="scale">Action scale 30&nbsp;mm</a></li>
       </ul>
     </div>
-    <p class="has-text-centered lead exp-text" data-exp="ood14">Object placed 14&nbsp;cm from the nominal point, outside the &plusmn;4&nbsp;cm training range. Over five seeds: DivC-PPO 1.53&nbsp;mm and 46.2% stable success, PPO 16.9&nbsp;mm and 6.6%. This episode: DivC-PPO 1.46&nbsp;mm, PPO 6.22&nbsp;mm.</p>
-    <p class="has-text-centered lead exp-text" data-exp="noise" hidden>Gaussian noise with &sigma;&nbsp;=&nbsp;0.32&nbsp;px on the bounding-box center, the largest level at which DivC-PPO stays ahead of PPO, TRPO, A2C, and TD3. Over five seeds: DivC-PPO 0.61&nbsp;mm and 85.8% stable success, PPO 1.20&nbsp;mm and 44.4%. This episode: DivC-PPO reaches stable success after 1.50&nbsp;s at 0.52&nbsp;mm, and PPO ends at 1.57&nbsp;mm without becoming stable.</p>
-    <p class="has-text-centered lead exp-text" data-exp="scale" hidden>Action scale of 30&nbsp;mm instead of the 15&nbsp;mm used in training, where all six methods drop near zero stable success. Over five seeds: DivC-PPO 9.11&nbsp;mm and 0.4% stable success, PPO 7.88&nbsp;mm and 6.0%. This episode: DivC-PPO 8.38&nbsp;mm, PPO 9.06&nbsp;mm.</p>
+    <p class="has-text-centered lead exp-text" data-exp="ood14">Object placed 14&nbsp;cm from the nominal point, outside the &plusmn;4&nbsp;cm training range. Over five seeds: DivC-PPO 1.27&nbsp;mm and 46.0% stable success, PPO 16.9&nbsp;mm and 6.6%. This episode: DivC-PPO 1.46&nbsp;mm, PPO 6.22&nbsp;mm.</p>
+    <p class="has-text-centered lead exp-text" data-exp="noise" hidden>Gaussian noise with &sigma;&nbsp;=&nbsp;0.32&nbsp;px on the bounding-box center, the largest level at which DivC-PPO stays ahead of PPO, TRPO, A2C, and TD3. Over five seeds: DivC-PPO 0.60&nbsp;mm and 87.4% stable success, PPO 1.20&nbsp;mm and 44.4%. This episode: DivC-PPO reaches stable success after 1.50&nbsp;s at 0.52&nbsp;mm, and PPO ends at 1.57&nbsp;mm without becoming stable.</p>
+    <p class="has-text-centered lead exp-text" data-exp="scale" hidden>Action scale of 30&nbsp;mm instead of the 15&nbsp;mm used in training, where all six RL methods drop near zero stable success. Over five seeds: DivC-PPO 8.96&nbsp;mm and 0.4% stable success, PPO 7.88&nbsp;mm and 6.0%. This episode: DivC-PPO 8.38&nbsp;mm, PPO 9.06&nbsp;mm.</p>
     <div class="views">
       <div class="wide">
         <p class="view-title">Wide view</p>

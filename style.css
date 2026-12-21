@@ -58,6 +58,7 @@ h3.title.is-4 { margin-top: 5rem; }
 .result-table tr.ours-row td:first-child { font-weight: 700; }
 .result-table tr.group-row td { font-style: italic; color: var(--muted); font-size: .9rem; padding-top: .75em; padding-bottom: .3em; background: transparent; }
 .result-table th.ours-col, .result-table td.ours-col { background: #eaf1f8; }
+.result-table th.ref-col, .result-table td.ref-col { border-left: 2px solid #dbdbdb; color: var(--muted); }
 .robust-table { font-size: .88rem; }
 .robust-table th, .robust-table td { padding: .35em .55em; text-align: right; }
 .result-table.robust-table th:first-child { text-align: left; }
