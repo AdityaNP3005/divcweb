@@ -168,9 +168,9 @@
     </div>
 
     <h3 class="title is-4 has-text-centered">Deployment perturbations</h3>
-    <p class="has-text-centered lead">All six RL methods are evaluated without retraining across bounding-box noise, wider target placement, and larger action scales (100 episodes per condition and seed), with calibrated P-IBVS included in the table as a classical reference. DivC-PPO stays ahead of PPO, TRPO, A2C, and TD3 up to 14&nbsp;cm placement distance and sub-pixel noise up to 0.32&nbsp;px, and keeps the lowest RL error across 10&ndash;14&nbsp;cm. It trails off-policy SAC under detection noise, and every RL method drops near zero stable success from 0.96&nbsp;px noise and 30&nbsp;mm action scales.</p>
+    <p class="has-text-centered lead">All six RL methods are evaluated without retraining across bounding-box noise, wider target placement, and larger action scales (128 episodes per condition and seed), with calibrated P-IBVS included in the table as a classical reference. Small detection noise costs DivC-PPO little stable success, and up to 0.32&nbsp;px it holds the target as reliably as SAC. SAC handles stronger noise better. Wider placement shows the clearest lead of DivC-PPO, with the lowest RL error from 10&nbsp;cm onward. Larger action steps are the hardest shift for every RL policy, and beyond 30&nbsp;mm all six fail.</p>
     <div class="figure-compact">
-      <img class="figure" src="static/img/fig6_robustness.webp?v=4" width="2000" height="1148" alt="Stable success under deployment perturbations across six RL methods: (a) bounding-box noise, (b) placement radius, and (c) action scale." loading="lazy">
+      <img class="figure" src="static/img/fig6_robustness.webp?v=5" width="2000" height="1148" alt="Stable success under deployment perturbations across six RL methods: (a) bounding-box noise, (b) placement radius, and (c) action scale." loading="lazy">
       <p class="caption">Zero-shot stable success across five seeds under deployment perturbations. (a)&nbsp;Bounding-box noise, (b)&nbsp;placement radius, and (c)&nbsp;action scale.</p>
     </div>
     <div class="table-wrap table-centered">
@@ -188,25 +188,25 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td class="cond-group" rowspan="6">Noise (px)</td><td>0.064</td><td class="ours-col">0.50</td><td class="ours">0.38</td><td>0.79</td><td>0.96</td><td>1.16</td><td>18.2</td><td class="ref-col">0.45</td></tr>
-          <tr><td>0.16</td><td class="ours-col">0.53</td><td class="ours">0.39</td><td>0.80</td><td>0.98</td><td>1.16</td><td>18.2</td><td class="ref-col">0.45</td></tr>
-          <tr><td>0.32</td><td class="ours-col">0.60</td><td class="ours">0.47</td><td>0.85</td><td>1.04</td><td>1.20</td><td>18.3</td><td class="ref-col">0.48</td></tr>
-          <tr><td>0.64</td><td class="ours-col">0.82</td><td class="ours">0.67</td><td>1.03</td><td>1.22</td><td>1.29</td><td>18.3</td><td class="ref-col">0.57</td></tr>
-          <tr><td>0.96</td><td class="ours-col">1.08</td><td class="ours">0.91</td><td>1.24</td><td>1.44</td><td>1.41</td><td>18.5</td><td class="ref-col">0.70</td></tr>
-          <tr><td>1.6</td><td class="ours-col">1.63</td><td class="ours">1.43</td><td>1.72</td><td>1.97</td><td>1.71</td><td>18.7</td><td class="ref-col">1.00</td></tr>
-          <tr class="group-start"><td class="cond-group" rowspan="5">Radius (cm)</td><td>6</td><td class="ours-col">0.57</td><td class="ours">0.41</td><td>3.02</td><td>1.31</td><td>1.89</td><td>22.8</td><td class="ref-col">0.44</td></tr>
-          <tr><td>8</td><td class="ours-col">0.66</td><td class="ours">0.53</td><td>8.40</td><td>1.70</td><td>2.50</td><td>29.4</td><td class="ref-col">0.44</td></tr>
-          <tr><td>10</td><td class="ours-col ours">0.82</td><td>0.82</td><td>14.2</td><td>2.15</td><td>5.07</td><td>78.2</td><td class="ref-col">0.44</td></tr>
-          <tr><td>12</td><td class="ours-col ours">1.02</td><td>1.31</td><td>18.8</td><td>2.66</td><td>10.3</td><td>105</td><td class="ref-col">0.44</td></tr>
-          <tr><td>14</td><td class="ours-col ours">1.27</td><td>3.36</td><td>35.5</td><td>3.22</td><td>16.9</td><td>123</td><td class="ref-col">0.44</td></tr>
-          <tr class="group-start"><td class="cond-group" rowspan="5">Scale (mm)</td><td>20</td><td class="ours-col">0.49</td><td class="ours">0.38</td><td>0.80</td><td>1.35</td><td>1.17</td><td>18.2</td><td class="ref-col">0.44</td></tr>
-          <tr><td>25</td><td class="ours-col ours">1.39</td><td>1.93</td><td>2.96</td><td>6.60</td><td>3.03</td><td>19.0</td><td class="ref-col">0.44</td></tr>
-          <tr><td>30</td><td class="ours-col">8.96</td><td>17.0</td><td>13.6</td><td>11.4</td><td class="ours">7.88</td><td>23.9</td><td class="ref-col">0.44</td></tr>
-          <tr><td>35</td><td class="ours-col">14.4</td><td>19.8</td><td>18.9</td><td>29.9</td><td class="ours">12.4</td><td>32.4</td><td class="ref-col">0.43</td></tr>
-          <tr><td>40</td><td class="ours-col">18.2</td><td>21.6</td><td>27.6</td><td>74.4</td><td class="ours">15.2</td><td>47.8</td><td class="ref-col">0.43</td></tr>
+          <tr><td class="cond-group" rowspan="6">Noise (px)</td><td>0.064</td><td class="ours-col ours">0.42</td><td>0.43</td><td>0.81</td><td>0.80</td><td>1.12</td><td>19.0</td><td class="ref-col">0.24</td></tr>
+          <tr><td>0.16</td><td class="ours-col ours">0.44</td><td>0.45</td><td>0.82</td><td>0.82</td><td>1.13</td><td>19.0</td><td class="ref-col">0.26</td></tr>
+          <tr><td>0.32</td><td class="ours-col">0.52</td><td class="ours">0.51</td><td>0.87</td><td>0.89</td><td>1.16</td><td>19.0</td><td class="ref-col">0.30</td></tr>
+          <tr><td>0.64</td><td class="ours-col">0.74</td><td class="ours">0.69</td><td>1.03</td><td>1.08</td><td>1.26</td><td>19.1</td><td class="ref-col">0.42</td></tr>
+          <tr><td>0.96</td><td class="ours-col">1.00</td><td class="ours">0.91</td><td>1.24</td><td>1.33</td><td>1.38</td><td>19.2</td><td class="ref-col">0.57</td></tr>
+          <tr><td>1.6</td><td class="ours-col">1.53</td><td class="ours">1.43</td><td>1.72</td><td>1.89</td><td>1.70</td><td>19.4</td><td class="ref-col">0.89</td></tr>
+          <tr class="group-start"><td class="cond-group" rowspan="5">Radius (cm)</td><td>6</td><td class="ours-col">0.49</td><td class="ours">0.45</td><td>2.96</td><td>1.18</td><td>1.87</td><td>23.2</td><td class="ref-col">0.25</td></tr>
+          <tr><td>8</td><td class="ours-col">0.60</td><td class="ours">0.57</td><td>8.37</td><td>1.60</td><td>2.49</td><td>29.7</td><td class="ref-col">0.25</td></tr>
+          <tr><td>10</td><td class="ours-col ours">0.76</td><td>0.84</td><td>14.2</td><td>2.09</td><td>4.85</td><td>78.7</td><td class="ref-col">0.25</td></tr>
+          <tr><td>12</td><td class="ours-col ours">0.97</td><td>1.33</td><td>18.7</td><td>2.61</td><td>9.85</td><td>108</td><td class="ref-col">0.25</td></tr>
+          <tr><td>14</td><td class="ours-col ours">1.23</td><td>2.09</td><td>36.3</td><td>3.19</td><td>16.6</td><td>121</td><td class="ref-col">0.25</td></tr>
+          <tr class="group-start"><td class="cond-group" rowspan="5">Scale (mm)</td><td>20</td><td class="ours-col ours">0.41</td><td>0.43</td><td>0.82</td><td>1.27</td><td>1.13</td><td>19.0</td><td class="ref-col">0.25</td></tr>
+          <tr><td>25</td><td class="ours-col ours">0.95</td><td>1.53</td><td>2.90</td><td>6.53</td><td>3.05</td><td>19.6</td><td class="ref-col">0.25</td></tr>
+          <tr><td>30</td><td class="ours-col ours">7.09</td><td>16.6</td><td>13.5</td><td>11.5</td><td>8.01</td><td>24.7</td><td class="ref-col">0.25</td></tr>
+          <tr><td>35</td><td class="ours-col">13.5</td><td>19.6</td><td>18.8</td><td>27.3</td><td class="ours">12.3</td><td>30.8</td><td class="ref-col">0.25</td></tr>
+          <tr><td>40</td><td class="ours-col">18.4</td><td>22.4</td><td>26.7</td><td>69.3</td><td class="ours">15.2</td><td>48.6</td><td class="ref-col">0.25</td></tr>
         </tbody>
       </table>
-      <p class="caption">Mean 3-D error (mm) under deployment perturbations across five seeds (100 episodes per condition and seed). Best RL error in each row is bold; P-IBVS is a calibrated classical reference.</p>
+      <p class="caption">Mean 3-D error (mm) under deployment perturbations across five seeds (128 episodes per condition and seed). Best RL error in each row is bold; P-IBVS is a calibrated classical reference.</p>
     </div>
     <p class="has-text-centered lead exp-intro">Each tab below replays one placement for DivC-PPO and PPO. Clips play at 2&times; speed and end at stable success or at the 7&nbsp;s time limit.</p>
     <div class="tabs is-toggle is-centered exp-tabs">
@@ -216,9 +216,9 @@
         <li><a data-exp="scale">Action scale 30&nbsp;mm</a></li>
       </ul>
     </div>
-    <p class="has-text-centered lead exp-text" data-exp="ood14">Object placed 14&nbsp;cm from the nominal point, outside the &plusmn;4&nbsp;cm training range. Over five seeds: DivC-PPO 1.27&nbsp;mm and 46.0% stable success, PPO 16.9&nbsp;mm and 6.6%. This episode: DivC-PPO 1.46&nbsp;mm, PPO 6.22&nbsp;mm.</p>
-    <p class="has-text-centered lead exp-text" data-exp="noise" hidden>Gaussian noise with &sigma;&nbsp;=&nbsp;0.32&nbsp;px on the bounding-box center, the largest level at which DivC-PPO stays ahead of PPO, TRPO, A2C, and TD3. Over five seeds: DivC-PPO 0.60&nbsp;mm and 87.4% stable success, PPO 1.20&nbsp;mm and 44.4%. This episode: DivC-PPO reaches stable success after 1.50&nbsp;s at 0.52&nbsp;mm, and PPO ends at 1.57&nbsp;mm without becoming stable.</p>
-    <p class="has-text-centered lead exp-text" data-exp="scale" hidden>Action scale of 30&nbsp;mm instead of the 15&nbsp;mm used in training, where all six RL methods drop near zero stable success. Over five seeds: DivC-PPO 8.96&nbsp;mm and 0.4% stable success, PPO 7.88&nbsp;mm and 6.0%. This episode: DivC-PPO 8.38&nbsp;mm, PPO 9.06&nbsp;mm.</p>
+    <p class="has-text-centered lead exp-text" data-exp="ood14">Object placed 14&nbsp;cm from the nominal point, outside the &plusmn;4&nbsp;cm training range. Over five seeds: DivC-PPO 1.23&nbsp;mm and 52.3% stable success, PPO 16.6&nbsp;mm and 7.7%. This episode: DivC-PPO 1.46&nbsp;mm, PPO 6.22&nbsp;mm.</p>
+    <p class="has-text-centered lead exp-text" data-exp="noise" hidden>Gaussian noise with &sigma;&nbsp;=&nbsp;0.32&nbsp;px on the bounding-box center, a level at which DivC-PPO holds the target as reliably as SAC. Over five seeds: DivC-PPO 0.52&nbsp;mm and 95.2% stable success, PPO 1.16&nbsp;mm and 47.2%. This episode: DivC-PPO reaches stable success after 1.50&nbsp;s at 0.52&nbsp;mm, and PPO ends at 1.57&nbsp;mm without becoming stable.</p>
+    <p class="has-text-centered lead exp-text" data-exp="scale" hidden>Action scale of 30&nbsp;mm instead of the 15&nbsp;mm used in training, where DivC-PPO keeps the lowest RL error but rarely holds the target. Over five seeds: DivC-PPO 7.09&nbsp;mm and 12.3% stable success, PPO 8.01&nbsp;mm and 5.3%. This episode: DivC-PPO 8.38&nbsp;mm, PPO 9.06&nbsp;mm.</p>
     <div class="views">
       <div class="wide">
         <p class="view-title">Wide view</p>
