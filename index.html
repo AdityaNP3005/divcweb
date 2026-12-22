@@ -67,7 +67,7 @@
       <div class="column">
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
-          <p>In vision-guided Cartesian positioning, standard reinforcement learning methods evaluate the full three-axis action with a single scalar credit signal, so an error on one axis can penalize accurate motion on the others. Based on this limitation, this study proposes Divide-Credit PPO (DivC-PPO), which separates reward streams, advantages, and clipped probability ratios along each Cartesian axis using a single scalar critic. Because each axis error directly matches its own command, this design avoids cross-axis credit interference without adding network parameters. On a simulated fixed-height UR10e wrist-camera task, DivC-PPO reaches 0.338&nbsp;mm 3-D error and 100% stable success across five seeds. At equal environment steps, it outperforms PPO, TRPO, A2C, and TD3 and reaches lower error with tighter seed spread than SAC in about 50 times fewer updates. Ablations confirm that per-axis advantages and ratios act jointly under the correct axis mapping, and one scalar critic matches a three-head critic. Aligning policy credit to the Cartesian task frame delivers sub-millimeter visual positioning with on-policy efficiency.</p>
+          <p>In vision-guided Cartesian positioning, standard reinforcement learning methods evaluate the full three-axis action with a single scalar credit signal, so an error on one axis can penalize accurate motion on the others. This study therefore proposes Divide-Credit PPO (DivC-PPO), which separates reward streams, advantages, and clipped probability ratios along each Cartesian axis using a single scalar critic. Because each axis error directly matches its own command, this design reduces cross-axis credit interference without adding network parameters. On a simulated fixed-height UR10e task with an eye-in-hand RGB-D camera, DivC-PPO reaches 0.338&nbsp;mm 3-D error and 100% stable success across five seeds. At equal environment steps, it outperforms PPO, TRPO, A2C, and TD3 and reaches lower error with tighter seed spread than SAC in about 50 times fewer updates. Ablations confirm that per-axis advantages and ratios act jointly under the correct axis mapping, and one scalar critic matches a three-head critic. Aligning policy credit to the Cartesian task frame delivers sub-millimeter visual positioning with on-policy efficiency.</p>
         </div>
       </div>
     </div>
@@ -77,8 +77,8 @@
 <section class="section">
   <div class="container is-max-widescreen">
     <h2 class="title is-3 has-text-centered">Method</h2>
-    <img class="figure" src="static/img/fig2.webp?v=5" width="2000" height="623" alt="Overview of DivC-PPO: (1) YOLO11n and wrist depth form the 12-D observation, (2) an actor outputs Cartesian increments converted by inverse kinematics while one scalar critic outputs the baseline, and (3) per-axis reward streams use the shared baseline for per-axis GAE and clipping to update the actor and critic." loading="lazy">
-    <p class="caption">(1)&nbsp;Wrist RGB-D inputs (YOLO11n and depth) form the normalized 12-D observation <i>o<sub>t</sub></i> shared by the actor and critic. (2)&nbsp;The actor outputs Cartesian increments <i>a<sub>t</sub></i> that are clipped to [&minus;1,&nbsp;1], scaled by 15&nbsp;mm, and converted to joint commands via IK, while the scalar critic outputs <i>V<sub>&phi;</sub></i>(<i>o<sub>t</sub></i>). (3)&nbsp;Simulator rewards are split into one stream per Cartesian axis, with shared terms copied to all three axes. Each stream uses <i>V<sub>&phi;</sub></i>(<i>o<sub>t</sub></i>) for per-axis GAE and clipping, updating the actor via <i>L</i><sub>pol</sub> and the critic via <i>L<sub>V</sub></i>.</p>
+    <img class="figure" src="static/img/fig2.webp?v=6" width="2000" height="602" alt="Overview of DivC-PPO: (1) YOLO11n detections, depth, and robot state form the observation, (2) an actor outputs Cartesian increments converted by inverse kinematics while one scalar critic outputs the baseline, and (3) per-axis reward streams use the shared baseline for per-axis GAE and clipping to update the actor and critic." loading="lazy">
+    <p class="caption">Overview of DivC-PPO. (1)&nbsp;Detections and robot state form <i>o<sub>t</sub></i>. (2)&nbsp;The actor commands Cartesian steps via IK. (3)&nbsp;Each axis keeps its own reward stream, advantage, and clipped ratio, with one scalar critic.</p>
   </div>
 </section>
 
@@ -138,9 +138,9 @@
         <video class="result" src="static/video/p85_world_macro_side.webm" poster="static/img/p85_world_macro_side_poster.webp" muted loop playsinline preload="none" aria-label="Close-up of the fingertips over the object top seen along X, DivC-PPO left and PPO right"></video>
       </div>
       <div>
-        <p class="view-title">Wrist camera with the YOLO11n box</p>
+        <p class="view-title">Eye-in-hand RGB-D camera with the YOLO11n box</p>
         <div class="pair-labels"><span>DivC-PPO</span><span>PPO</span></div>
-        <video class="result" src="static/video/p85_wrist_bbox.webm" poster="static/img/p85_wrist_bbox_poster.webp" muted loop playsinline preload="none" aria-label="Wrist camera with the YOLO detection box, DivC-PPO left and PPO right"></video>
+        <video class="result" src="static/video/p85_wrist_bbox.webm" poster="static/img/p85_wrist_bbox_poster.webp" muted loop playsinline preload="none" aria-label="Eye-in-hand RGB-D camera with the YOLO detection box, DivC-PPO left and PPO right"></video>
       </div>
     </div>
 
