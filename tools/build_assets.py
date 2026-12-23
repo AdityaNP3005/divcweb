@@ -1,12 +1,12 @@
 """Rebuild every asset under static/ from the paper figures and the Isaac captures (local only).
 
-Run: python3 tools/build_assets.py
+Run: PAPER_FIGURES=<paper figure dir> CAPTURE_DIR=<capture dir> python3 tools/build_assets.py
 Needs pdftocairo, ImageMagick `convert`, and OpenCV with a VP9 WebM writer.
-All videos come from frames rendered by DualHeadPPO/tools/play_paper_capture.py
-(seed 42, deterministic policy; DivC-PPO from Ablation 15, PPO from the shared-terms-3x retrain of 10 Dec 2026).
+All videos come from recorded simulation frames (seed 42, deterministic policy).
 No new rollouts are made here.
 """
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -15,8 +15,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 IMG, VID = ROOT / "static/img", ROOT / "static/video"
-PAPER = Path("/home/cislab301b/Aditya/Writing/paper-divc-ppo-ccta/figures")
-CAP = Path("/home/cislab301b/Aditya/DualHeadPPO/play_outputs/paper_capture")
+PAPER = Path(os.environ["PAPER_FIGURES"])
+CAP = Path(os.environ["CAPTURE_DIR"])
 POLICY_HZ = 30
 GAP = 8  # white gutter between DivC-PPO and PPO halves
 SQUARE_MACRO = ((0, 1080), (420, 1500))
@@ -144,14 +144,13 @@ def hero_data():
     (ROOT / "static/hero.json").write_text(json.dumps(hero, separators=(",", ":")))
 
 
-# one placement per condition, replayed for both policies (DualHeadPPO/tools/paper_capture/run_page_v2_capture.sh)
+# one placement per condition, replayed for both policies
 CONDITIONS = {"p85": 10, "ood14": 20, "noise": 20, "scale": 20}  # fps: 10 is real time, 20 is 2x
 
 
 def videos():
     # teaser: fixed camera az60, one frame per 3 policy steps -> 10 fps is real time
     teaser_crop = ((40, 1080), (700, 1856))
-    # placement of the 1x PPO 85th-percentile episode; the 3x PPO reaches stable success here after 2.30 s
     clips = {k: [frame(f"{k}_p85_v2_s42", r, "fixed_az60", (720, 648), teaser_crop) for r in episode(f"{k}_p85_v2_s42", 0)]
              for k in ("divc", "ppo")}
     n = max(map(len, clips.values())) + 12

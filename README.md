@@ -47,10 +47,10 @@ Then open <http://localhost:8765>.
 ## Rebuilding the assets
 
 ```
-python3 tools/build_assets.py
+PAPER_FIGURES=<paper figure dir> CAPTURE_DIR=<capture dir> python3 tools/build_assets.py
 ```
 
-The script needs `pdftocairo`, ImageMagick and OpenCV with a VP9 WebM writer. It reads the paper figures (PDF) and the frames rendered from the trained policies. Both are kept in the authors' research repositories and are not included here. The paths are set at the top of the script. Frame rates and playback speeds are noted in the script and on the page.
+The script needs `pdftocairo`, ImageMagick and OpenCV with a VP9 WebM writer. It reads the paper figures (PDF) and the frames rendered from the trained policies. Both are kept in the authors' research repositories and are not included here. Their paths are given by the two environment variables. Frame rates and playback speeds are noted in the script and on the page.
 
 ## Deployment
 
